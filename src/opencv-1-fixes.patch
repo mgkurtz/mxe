@@ -111,3 +111,29 @@ index 1111111..2222222 100644
                                         -Wunused-parameter -Wsign-compare
    )
  endif()
+diff --git a/modules/videoio/src/ffmpeg_codecs.hpp  b/modules/videoio/src/ffmpeg_codecs.hpp
+index 1111111..2222222 100644
+--- a/modules/videoio/src/ffmpeg_codecs.hpp
++++ b/modules/videoio/src/ffmpeg_codecs.hpp
+@@ -77,6 +77,9 @@
+     unsigned int tag;
+ } AVCodecTag;
+ 
++#ifndef LIBAVCODEC_VERSION_INT
++#define LIBAVCODEC_VERSION_INT AV_VERSION_INT(61, 19, 101)
++#endif
+ #if (LIBAVCODEC_VERSION_INT <= AV_VERSION_INT(54, 51, 100))
+ #define AV_CODEC_ID_H264 CODEC_ID_H264
+ #define AV_CODEC_ID_H263 CODEC_ID_H263
+diff --git a/modules/videoio/src/cap_dshow.cpp  b/modules/videoio/src/cap_dshow.cpp
+index 1111111..2222222 100644
+--- a/modules/videoio/src/cap_dshow.cpp
++++ b/modules/videoio/src/cap_dshow.cpp
+@@ -156,7 +156,6 @@
+ DEFINE_GUID(CLSID_SystemDeviceEnum,0x62be5d10,0x60eb,0x11d0,0xbd,0x3b,0x00,0xa0,0xc9,0x11,0xce,0x86);
+ DEFINE_GUID(CLSID_VideoInputDeviceCategory,0x860bb310,0x5d01,0x11d0,0xbd,0x3b,0x00,0xa0,0xc9,0x11,0xce,0x86);
+ DEFINE_GUID(FORMAT_VideoInfo,0x05589f80,0xc356,0x11ce,0xbf,0x01,0x00,0xaa,0x00,0x55,0x59,0x5a);
+-DEFINE_GUID(IID_IAMAnalogVideoDecoder,0xc6e13350,0x30ac,0x11d0,0xa1,0x8c,0x00,0xa0,0xc9,0x11,0x89,0x56);
+ DEFINE_GUID(IID_IAMCameraControl,0xc6e13370,0x30ac,0x11d0,0xa1,0x8c,0x00,0xa0,0xc9,0x11,0x89,0x56);
+ DEFINE_GUID(IID_IAMCrossbar,0xc6e13380,0x30ac,0x11d0,0xa1,0x8c,0x00,0xa0,0xc9,0x11,0x89,0x56);
+ DEFINE_GUID(IID_IAMStreamConfig,0xc6e13340,0x30ac,0x11d0,0xa1,0x8c,0x00,0xa0,0xc9,0x11,0x89,0x56);
