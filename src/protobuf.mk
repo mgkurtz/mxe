@@ -26,6 +26,14 @@ define $(PKG)_BUILD
     $(MAKE) -C '$(BUILD_DIR)' -j '$(JOBS)'
     $(MAKE) -C '$(BUILD_DIR)' -j 1 install
 
+    mkdir '$(BUILD_DIR)/cmake-build' && cd '$(BUILD_DIR)/cmake-build' \
+        && '$(TARGET)-cmake' '$(SOURCE_DIR)/cmake' \
+        -Dprotobuf_BUILD_TESTS=OFF \
+        -DCMAKE_INSTALL_PREFIX='$(PREFIX)/$(TARGET)'
+
+    $(MAKE) -C '$(BUILD_DIR)/cmake-build' -j '$(JOBS)'
+    $(MAKE) -C '$(BUILD_DIR)/cmake-build' -j 1 install
+
     $(if $(BUILD_CROSS),
         '$(TARGET)-g++' \
             -W -Wall -Werror -ansi -pedantic -std=c++14 \
